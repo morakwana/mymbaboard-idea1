@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>myMBAboard | Virtual Advisory Board for Founders</title>
+    <style>
+        /* Global Styles */
+        :root {
+            --primary: #002366;
+            --secondary: #FFD700;
+            --accent: #E8491D;
+            --text: #333333;
+            --light: #F8F9FA;
+            --dark: #212529;
+            --success: #28A745;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-serif: 'Lora', Georgia, serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-sans);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        p {
+            margin-bottom: 1.5rem;
+        }
+        
+        a {
+            text-decoration: none;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        a:hover {
+            color: var(--accent);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 600;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            color: white;
+            border: 2px solid var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: transparent;
+            color: var(--accent);
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: var(--font-serif);
+        }
+        
+        .logo span {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+        }
+        
+        /* Hero Sections */
+        .hero {
+            padding: 180px 0 100px;
+            text-align: center;
+            background-color: var(--light);
+            background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            background-blend-mode: overlay;
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta-split {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 36px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+        
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .feature-icon {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+        
+        /* Trust Markers */
+        .trust-markers {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .trust-marker {
+            text-align: center;
+            max-width: 200px;
+        }
+        
+        .trust-marker img {
+            height: 60px;
+            margin-bottom: 15px;
+            filter: grayscale(100%) contrast(0.5);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+        
+        .trust-marker:hover img {
+            filter: grayscale(0) contrast(1);
+            opacity: 1;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px 0;
+        }
+        
+        .testimonials .section-title h2 {
+            color: white;
+        }
+        
+        .testimonial-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 30px;
+            margin: 0 15px;
+        }
+        
+        .testimonial-card blockquote {
+            font-style: italic;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .testimonial-card blockquote::before,
+        .testimonial-card blockquote::after {
+            content: '"';
+            font-size: 40px;
+            color: var(--secondary);
+            opacity: 0.3;
+            position: absolute;
+        }
+        
+        .testimonial-card blockquote::before {
+            top: -20px;
+            left: -10px;
+        }
+        
+        .testimonial-card blockquote::after {
+            bottom: -40px;
+            right: -10px;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 5px;
+            color: white;
+        }
+        
+        .author-info p {
+            margin-bottom: 0;
+            opacity: 0.8;
+            font-size: 14px;
+        }
+        
+        /* Pricing */
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        
+        .pricing-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .pricing-card.popular {
+            border: 2px solid var(--secondary);
+        }
+        
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            right: 20px;
+            background-color: var(--secondary);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .pricing-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .price {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .price span {
+            font-size: 16px;
+            font-weight: 400;
+            opacity: 0.8;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 30px 0;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        /* About */
+        .about-section {
+            background-color: var(--light);
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        
+        .footer-column ul {
+            list-style: none;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .footer-column ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 14px;
+        }
+        
+        /* WhatsApp CTA */
+        .whatsapp-cta {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 999;
+        }
+        
+        .whatsapp-cta i {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+            
+            .hero p {
+                font-size: 18px;
+            }
+            
+            .cta-split {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            nav {
+                display: none;
+            position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav ul li {
+                margin: 10px 0;
+            }
+            
+            .menu-toggle {
+                display: block;
+                font-size: 24px;
+                cursor: pointer;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo">myMBA<span>board</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#startmystartup">StartMyStartup (SA)</a></li>
+                    <li><a href="#digitalboard">Digital Board (Global)</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Still trying to do everything alone? That's not a business. That's burnout.</h1>
+            <p>Get the strategic guidance, systems, and support you need to scale — without the corporate price tag</p>
+            <div class="cta-split">
+                <a href="#startmystartup" class="btn btn-primary">I Need Help Running My Business (South Africa)</a>
+                <a href="#digitalboard" class="btn btn-secondary">I Want Strategic Guidance + Tools (Global)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantage Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Built in Africa. Backed by the World.</h2>
+                <p>Tested in chaos. Trusted across continents.</p>
+            </div>
+            <div class="trust-markers">
+                <div class="trust-marker">
+                    <i class="fas fa-globe feature-icon"></i>
+                    <p>Trusted by founders in 🇺🇸 🇬🇧 🇿🇦 🇦🇺 🇳🇬 🇩🇪 🇮🇳</p>
+                </div>
+                <div class="trust-marker">
+                    <i class="fas fa-graduation-cap feature-icon"></i>
+                    <p>Powered by 50+ MBAs from Harvard, Oxford, INSEAD</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" style="background-color: var(--light);">
+        <div class="container">
+            <div class="section-title">
+                <h2>How It Works</h2>
+                <p>Global virtual advisory board — powered by AI, structured systems, and real-world experience</p>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <i class="fas fa-robot feature-icon"></i>
+                    <h3>The Oracle</h3>
+                    <p>24/7 AI-powered strategic advisor with MBA-grade insights and real-world business experience.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-tools feature-icon"></i>
+                    <h3>Framework Vault</h3>
+                    <p>Plug-and-play business tools refined in volatile markets. Ready when you are.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users feature-icon"></i>
+                    <h3>Boardroom Access</h3>
+                    <p>Curated community of founders and operators who've built real businesses.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- StartMyStartup Section (SA Focus) -->
+    <section class="section" id="startmystartup">
+        <div class="container">
+            <div class="section-title">
+                <h2>StartMyStartup</h2>
+                <p>South African entrepreneurs deserve better support</p>
+            </div>
+            <div class="about-content">
+                <div>
+                    <h3>For less than the cost of a junior hire, get your business admin, strategy, and systems sorted — in weeks, not months.</h3>
+                    <p>South African professionals, side-hustlers, and emerging entrepreneurs face unique challenges. Our local team understands load shedding, currency volatility, and bureaucratic hurdles.</p>
+                    <ul style="margin: 20px 0 30px; padding-left: 20px;">
+                        <li style="margin-bottom: 10px;">Done-for-you back office systems</li>
+                        <li style="margin-bottom: 10px;">Monthly strategy sessions with MBAs</li>
+                        <li style="margin-bottom: 10px;">Access to The Oracle AI advisor</li>
+                        <li style="margin-bottom: 10px;">Local compliance and tax guidance</li>
+                    </ul>
+                    <div class="pricing" style="margin: 40px 0;">
+                        <p class="price" style="font-size: 36px; font-weight: 700; color: var(--primary);">R1888/month</p>
+                        <p style="font-size: 18px; margin-bottom: 20px;">Cheaper than hiring. Smarter than going alone.</p>
+                        <a href="#" class="btn btn-accent">Sort your business. Delegate admin. Focus on growth.</a>
+                    </div>
+                </div>
+                <div>
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="South African entrepreneurs">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Digital Board Section (Global) -->
+    <section class="section" style="background-color: var(--primary); color: white;" id="digitalboard">
+        <div class="container">
+            <div class="section-title">
+                <h2 style="color: white;">Digital Board of Directors</h2>
+                <p>It's like having a McKinsey partner in your pocket — for $9.95/month</p>
+            </div>
+            <div class="about-content" style="grid-template-columns: 1fr 1fr;">
+                <div>
+                    <div class="testimonial-card">
+                        <blockquote>"Ask a strategic question at 2 AM. The Oracle answers."</blockquote>
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/43.jpg" alt="Sarah K.">
+                            <div class="author-info">
+                                <h4>Sarah K.</h4>
+                                <p>SaaS Founder (USA)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h3 style="color: white; margin-bottom: 20px;">Your global strategic advantage</h3>
+                    <p style="margin-bottom: 20px;">For global solopreneurs, indie builders, creators, and consultants who need strategic guidance without the corporate overhead.</p>
+                    <ul style="margin: 20px 0 30px; padding-left: 20px;">
+                        <li style="margin-bottom: 10px;">The Oracle: 24/7 AI-powered strategic advisor</li>
+                        <li style="margin-bottom: 10px;">Framework Vault: plug-and-play MBA-grade tools</li>
+                        <li style="margin-bottom: 10px;">Boardroom Community: curated access to founders & MBAs</li>
+                        <li style="margin-bottom: 10px;">Pulse Reports: business diagnostic clarity delivered monthly</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary">Try the board. Ask the Oracle. Build with clarity.</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MBA Network Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Powered by Top MBA Talent</h2>
+                <p>50+ operators and founders from the world's leading institutions</p>
+            </div>
+            <div class="trust-markers">
+                <div class="trust-marker">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/4/44/Harvard_University_shield.svg/1200px-Harvard_University_shield.svg.png" alt="Harvard">
+                </div>
+                <div class="trust-marker">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/University_of_Oxford.svg/1200px-University_of_Oxford.svg.png" alt="Oxford">
+                </div>
+                <div class="trust-marker">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Insead_logo.svg/1200px-Insead_logo.svg.png" alt="INSEAD">
+                </div>
+                <div class="trust-marker">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/9/9b/Henley_Business_School_Logo.svg/1200px-Henley_Business_School_Logo.svg.png" alt="Henley">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Story</h2>
+                <p>Built during load shedding. Scaling during chaos.</p>
+            </div>
+            <div class="about-content">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Our team">
+                </div>
+                <div>
+                    <h3>Built in Africa. Designed for the world.</h3>
+                    <p>myMBAboard was forged in the most challenging business environment — South Africa's perfect storm of lockdowns, power outages, and economic volatility. If it works here, it works anywhere.</p>
+                    <p>Our philosophy combines decentralized thinking, real execution experience, and systems that work beyond the hype. We believe in practical solutions that help founders navigate uncertainty and build resilient businesses.</p>
+                    <p>Today, we support founders across 4 continents, proving that great business thinking knows no borders.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Trusted By Founders Worldwide</h2>
+            </div>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="testimonial-card">
+                    <blockquote>"The Oracle has become my 2 AM business partner. When I'm stuck on pricing strategy or need to think through a hiring decision, I get MBA-grade advice instantly."</blockquote>
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="David T.">
+                        <div class="author-info">
+                            <h4>David T.</h4>
+                            <p>Consulting Firm Owner (UK)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 36px; margin-bottom: 20px;">Built by MBAs. Refined by real business. Available now.</h2>
+            <p style="font-size: 20px; margin-bottom: 40px; max-width: 700px; margin-left: auto; margin-right: auto;">Join founders from 17 countries who are building smarter with myMBAboard</p>
+            <div class="cta-split" style="justify-content: center;">
+                <a href="#startmystartup" class="btn btn-primary">StartMyStartup (South Africa)</a>
+                <a href="#digitalboard" class="btn btn-secondary">Digital Board (Global)</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>myMBAboard</h3>
+                    <p>A global virtual advisory board — powered by AI, structured systems, and a network of 50+ MBAs and founders.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Offerings</h3>
+                    <ul>
+                        <li><a href="#">StartMyStartup (SA)</a></li>
+                        <li><a href="#">Digital Board (Global)</a></li>
+                        <li><a href="#">The Oracle AI</a></li>
+                        <li><a href="#">Framework Vault</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Our Network</a></li>
+                        <li><a href="#">Impact</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="#">support@mymbaboard.com</a></li>
+                        <li><a href="#">+27 67 337 7523</a></li>
+                        <li><a href="#">Cape Town, South Africa</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 myMBAboard. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp CTA -->
+    <a href="https://wa.me/27673377523" class="whatsapp-cta">
+        <i class="fab fa-whatsapp"></i>
+        <span>Chat with us</span>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
